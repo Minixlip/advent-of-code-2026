@@ -7,8 +7,12 @@ const data = fs
   .map((x) => +x)
   .filter((x) => x);
 
+interface Count {
+  [code: number]: number;
+}
+
 function threeMostCommon(codes: number[]) {
-  const count: any = {};
+  const count: Count = {};
 
   for (const code of codes) {
     count[code] = count[code] + 1 || 1;
@@ -19,9 +23,9 @@ function threeMostCommon(codes: number[]) {
     .slice(0, 3)
     .map((x) => x[0]);
 
-  const [a, b, c] = result;
+  const [a, b, c]: string[] = result;
 
-  return a * b * c;
+  return Number(a) * Number(b) * Number(c);
 }
 
 console.log(threeMostCommon(data));
