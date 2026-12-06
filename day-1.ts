@@ -28,4 +28,22 @@ function threeMostCommon(codes: number[]) {
   return Number(a) * Number(b) * Number(c);
 }
 
+function threeLeastCommon(codes: number[]) {
+  const count: Count = {};
+
+  for (const code of codes) {
+    count[code] = count[code] + 1 || 1;
+  }
+
+  const result = Object.entries(count)
+    .sort((a, b) => a[1] - b[1])
+    .slice(0, 3)
+    .map((x) => x[0]);
+
+  const [a, b, c]: string[] = result;
+
+  return Number(a) * Number(b) * Number(c);
+}
+
 console.log(threeMostCommon(data));
+console.log(threeLeastCommon(data));
